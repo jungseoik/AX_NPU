@@ -44,7 +44,7 @@ cache     = MobilintCache(model.get_cache_mxq_model())   # NPU KV-cache (대화 
 - **global8 = 한 ARIES 카드의 8코어 전부(2클러스터)를 묶어 단일 추론을 처리** → 단일 스트림 **latency 최적화**. `max_batch_size=1`.
 - MXQ 자체는 Single/Multi/Global4/Global8을 **모두 담은 fat 파일**이지만, config가 global8을 기본 선택한다.
 - 확인법: `mobilint-cli mxqtool show <model>_text.mxq` (담긴 코어모드 목록) / config.json의 `*.core_mode`.
-- 코어모드 일반 설명·벤치: `docs/multicore.md`, `reports/performance/NPU_batch_latency.md`.
+- 코어모드 일반 설명·벤치: `docs/multicore.md`, `reports/performance/common/NPU_batch_latency.md`.
 
 > 한 줄 답: **global8** (single/multi/global4 아님). 카드 하나를 통째로 써서 한 요청을 가장 빠르게 돌리는 모드.
 > 대량 동시요청 throughput이 목적이면 single 8개 독립이 유리할 수 있으나, VLM 챗/단일스트림엔 global8이 맞다.

@@ -7,7 +7,7 @@
 #   SDK 1.1v → qbcompiler:1.2-{cpu|cuda12.8.1}-ubuntu22.04
 #
 # ★ GPU 서버에서 쓰면 calibration·OPTQ 연산이 GPU로 가서 크게 빨라진다.
-#   (OPTQ 없는 단순 컴파일은 GPU 이득이 작다 — reports/performance/compile_benchmark.md)
+#   (OPTQ 없는 단순 컴파일은 GPU 이득이 작다 — reports/performance/common/compile_benchmark.md)
 #   전제: NVIDIA 드라이버 + nvidia-container-toolkit 설치(=`docker run --gpus all` 가능)
 #
 # 사용:

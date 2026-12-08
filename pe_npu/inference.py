@@ -120,7 +120,7 @@ class MXQInferenceFull:
 
         scheme: 코어모드 (single|multi|global4|global8). 기본 **global4**(다채널 균형).
         quant : 양자화 스킴 (기본 **W8A16** = 기존 배포본). W4A16 / W4A8_L5A16 선택 가능
-                — 속도·크기·정확도 트레이드오프는 reports/performance/NPU_pe_quant_schemes.md.
+                — 속도·크기·정확도 트레이드오프는 reports/performance/pe/NPU_pe_quant_schemes.md.
         device_ids: None(단일)|리스트|"auto"(전체).
         """
         from . import assets

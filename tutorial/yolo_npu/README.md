@@ -69,7 +69,7 @@ results = det.detect_batch([img1, img2, ...])   # [[det...], [det...], ...] (입
 | 7 | 60 ms | 1072 img/s | 5.42x |
 
 > 순수 NPU 추론은 카드 수에 거의 비례. 단, **e2e(전처리+NMS 포함)는 고배치에서 CPU 전처리가 병목**
-> (7장 e2e 312ms ≈ CPU 전처리 지배) → 전처리 병렬화가 다음 최적화 포인트(PE와 동일). 상세: `../../reports/performance/NPU_yolo11_coremode_batch.md`.
+> (7장 e2e 312ms ≈ CPU 전처리 지배) → 전처리 병렬화가 다음 최적화 포인트(PE와 동일). 상세: `../../reports/performance/yolo/NPU_yolo11_coremode_batch.md`.
 
 ## 2. 직접 컴파일 (HF에 없는 모델/설정일 때) — 4 코어모드
 
@@ -106,12 +106,12 @@ python -m yolo_npu.compile --model yolo11n --schemes single --out ./yolo_out
 | multi | — | ~12 (열세) | 비권장 |
 
 - 카드당 동시 병렬 = 코어 배분이 한계(single 8-way). 더 필요하면 **카드 추가**.
-- 상세 실측: `../../reports/performance/NPU_yolo11_coremode_batch.md`.
+- 상세 실측: `../../reports/performance/yolo/NPU_yolo11_coremode_batch.md`.
 
 ## 4. 정확도 검증 (mAP, COCO val2017)
 
 우리가 컴파일한 NPU MXQ(INT8) vs fp32(onnxruntime) — **동일 val2017 300장, 동일 전처리/후처리**로
-pycocotools 평가. `../../reports/scripts/eval_yolo_map.py` 재현. 상세: `../../reports/performance/NPU_yolo11_coremode_batch.md`.
+pycocotools 평가. `../../reports/scripts/eval_yolo_map.py` 재현. 상세: `../../reports/performance/yolo/NPU_yolo11_coremode_batch.md`.
 
 | yolo11m | mAP@0.5:0.95 | mAP@0.5 |
 |---|---|---|

@@ -150,7 +150,7 @@ python -m pe_npu.compile --mode compile --save ./pe_npu/out/pe_full.mxq --qk16 \
 # → pe_npu/out/pe_full.mxq (약 327MB) 생성. "Compilation was successful." 확인.
 # [qk16] 16bit 대상 score MatMul 25개: [...] 로그가 나오면 정상 (trunk 24 + head 1).
 # 코어모드는 --scheme single(기본)|multi|global4|global8 — 출력 동일, 속도/메모리만 차이
-#   (→ ../../reports/performance/NPU_coremode_benchmark.md)
+#   (→ ../../reports/performance/common/NPU_coremode_benchmark.md)
 ```
 
 > 검증된 `pe_full.mxq`가 이미 `pe_npu/out/`에 있으면 재컴파일 없이 4단계로 바로 갈 수 있다.
@@ -191,7 +191,7 @@ emb = m.infer(x[None])                                  # (B,1024), 결과는 �
 | `multi` | 358ms | 1559ms | (비권장) |
 
 > 모드를 골라 단건/멀티채널 지연을 **직접 비교**하는 실행 예제: **`demo_coremode.ipynb`**.
-> 상세 실측: `../../reports/performance/NPU_coremode_benchmark.md`, `../../reports/performance/NPU_pe_pipeline_e2e_full.md`.
+> 상세 실측: `../../reports/performance/common/NPU_coremode_benchmark.md`, `../../reports/performance/pe/NPU_pe_pipeline_e2e_full.md`.
 
 ---
 
@@ -250,7 +250,7 @@ model = pe_npu.MXQInferenceFull.load(scheme="global4")               # 단일 �
 x = np.stack([pe_npu.preprocess_image(p) for p in paths], axis=0)
 emb = model.infer(x)   # (B, 1024) — B장을 카드에 라운드로빈 + 코어 슬롯 채워 병렬(출력 cos 1.0, 순서 보존)
 ```
-> 다채널 처리량/모드 선택(single·global4·global8)과 올바른 동시성 패턴: `../../reports/performance/NPU_pe_throughput_modes_full.md`.
+> 다채널 처리량/모드 선택(single·global4·global8)과 올바른 동시성 패턴: `../../reports/performance/pe/NPU_pe_throughput_modes_full.md`.
 > (⚠️ `infer_async`를 한 모델에 여러 건 동시 제출하면 출력이 깨짐 — `MXQInferenceFull`은 안전한 스레드 sync를 씀.)
 
 전처리는 `pe_npu.preprocess_image` (운영 `service.preprocess_image`와 동일:
@@ -272,8 +272,8 @@ python demo_parallel.py --batch 32         # (옵션) 비대화형/CI
 | **multicard** | 전 카드 라운드로빈(async) | **77.9 img/s (×22.5)** |
 
 - 위 표는 `single` 모드. **다른 코어모드는 재컴파일 없이** `MXQInferenceFull.from_hf(scheme=...)`로 바로 바꿔 쓴다(위 "코어모드 선택" 절). 모드별 비교 실행: `demo_coremode.ipynb`.
-- 멀티카드 분산 상세/62채널 스윕: `../../reports/performance/NPU_pe_multicard_62ch_hybrid.md`.
-- 고채널에선 CPU 전처리가 병목 → 병렬화: `../../reports/performance/NPU_preprocess_1_parallel.md`.
+- 멀티카드 분산 상세/62채널 스윕: `../../reports/performance/pe/NPU_pe_multicard_62ch_hybrid.md`.
+- 고채널에선 CPU 전처리가 병목 → 병렬화: `../../reports/performance/pe/NPU_preprocess_1_parallel.md`.
 
 ---
 
