@@ -1,0 +1,24 @@
+{
+ "tc": "TC5",
+ "item": "loitering",
+ "level": "frame",
+ "signal": "pe",
+ "model": "pe_full.mxq",
+ "cats": [
+  "loitering"
+ ],
+ "cat_index": 0,
+ "cat2cls": {
+  "loitering": 7
+ },
+ "normal_class": 0,
+ "cat": "loitering",
+ "rule": "mean_margin",
+ "win": 61,
+ "thr": 0.006759523081460161,
+ "mask": "mask_loiter.npz",
+ "_출처": "pipeline_loiter.json",
+ "prompts": "prompts_rest5.csv",
+ "기대_F1": 94.52,
+ "cls": 7
+}

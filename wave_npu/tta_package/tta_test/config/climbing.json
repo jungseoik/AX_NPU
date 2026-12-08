@@ -1,0 +1,19 @@
+{
+ "tc": "TC11",
+ "item": "climbing",
+ "level": "clip",
+ "signal": "detcls",
+ "model": "yolo11m.mxq",
+ "cat": "walljump",
+ "rule": "detcls_maxprob",
+ "thr": 0.2646058294401694,
+ "k": 3,
+ "cls_model": "PersonWalljumpCls_v2.7.0_single.mxq",
+ "det_conf": 0.5,
+ "_출처": "detcls_walljump.json",
+ "기대_F1": 90.91,
+ "expand": 0.0,
+ "cls_size": 224,
+ "event_index": 0,
+ "_주": "검출기는 YOLO11m 이다(PersonDet 아님) — run_detcls 와 동일 규약"
+}

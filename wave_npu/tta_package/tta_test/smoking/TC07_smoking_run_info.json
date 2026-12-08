@@ -1,0 +1,15 @@
+{
+ "name": "흡연 탐지",
+ "n_videos": 100,
+ "n_targets": 100,
+ "start": "2026-10-07T15:13:55",
+ "end": "2026-10-07T15:15:28",
+ "elapsed_s": 93.2,
+ "npu": "ARIES x1 (device_ids=[0])",
+ "host": "mobilint",
+ "speed": "1.07 영상/s  (0.93 s/영상)",
+ "os": "Ubuntu 22.04.5 LTS",
+ "resolutions": "1080x720,1280x720,1294x720,476x720,480x720,546x720,580x720,590x720,596x720,720x720,960x720",
+ "model_input": "336x336 (PE-Core)",
+ "sampling": "전 프레임"
+}

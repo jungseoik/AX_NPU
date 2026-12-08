@@ -1,0 +1,28 @@
+{
+ "tc": "TC2",
+ "item": "fire",
+ "level": "frame",
+ "signal": "pe",
+ "model": "pe_full.mxq",
+ "cats": [
+  "falldown",
+  "fire",
+  "smoke"
+ ],
+ "cat_index": 1,
+ "cat2cls": {
+  "falldown": 1,
+  "fire": 2,
+  "smoke": 3
+ },
+ "normal_class": 0,
+ "cat": "fire",
+ "rule": "zmean_margin",
+ "win": 13,
+ "thr": 1.4208992456732548,
+ "mask": "pipeline_mask.npz",
+ "_출처": "pipeline_4cat.json",
+ "prompts": "prompts_4cat.csv",
+ "기대_F1": 98.41,
+ "cls": 2
+}

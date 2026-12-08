@@ -1,0 +1,29 @@
+{
+ "tc": "TC6",
+ "item": "violence",
+ "level": "clip",
+ "signal": "pe",
+ "model": "pe_full.mxq",
+ "cats": [
+  "elv_falldown",
+  "esc_falldown",
+  "elv_violence"
+ ],
+ "cat_index": 2,
+ "cat2cls": {
+  "elv_falldown": 4,
+  "esc_falldown": 5,
+  "elv_violence": 6
+ },
+ "normal_class": 0,
+ "cat": "elv_violence",
+ "rule": "mean_margin",
+ "win": 61,
+ "thr": 0.05035982202081119,
+ "mask": "mask_3cat.npz",
+ "_출처": "pipeline_3cat.json + clip_3cat.json",
+ "k": 91,
+ "prompts": "prompts_3cat.csv",
+ "기대_F1": 99.17,
+ "cls": 6
+}

@@ -1,0 +1,14 @@
+{
+ "tc": "TC4",
+ "item": "intrusion",
+ "level": "frame",
+ "signal": "yolo",
+ "model": "yolo11m.mxq",
+ "cat": "intrusion",
+ "rule": "max_conf",
+ "win": 49,
+ "thr": 0.32424589521006525,
+ "conf": 0.25,
+ "_출처": "pipeline_4cat.json",
+ "기대_F1": 93.16
+}

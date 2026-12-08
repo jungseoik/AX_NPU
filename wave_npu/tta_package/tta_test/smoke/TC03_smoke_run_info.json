@@ -1,0 +1,15 @@
+{
+ "name": "연기 탐지",
+ "n_videos": 100,
+ "n_targets": 23971,
+ "start": "2026-10-06T10:38:26",
+ "end": "2026-10-06T11:06:30",
+ "elapsed_s": 1684.1,
+ "npu": "ARIES x1 (device_ids=[0])",
+ "host": "mobilint",
+ "speed": "0.06 영상/s  (16.84 s/영상)",
+ "os": "Ubuntu 22.04.5 LTS",
+ "resolutions": "1108x828,1280x720",
+ "model_input": "336x336 (PE-Core)",
+ "sampling": "전 프레임"
+}

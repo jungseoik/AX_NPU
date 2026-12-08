@@ -1,0 +1,33 @@
+{
+ "tc": "TC12",
+ "item": "tailgating",
+ "level": "clip",
+ "signal": "det",
+ "model": "yolo11m.mxq",
+ "cat": "tailgate",
+ "rule": "bbox_fuse",
+ "thr": 0.019571421357025536,
+ "feat1": {
+  "feature": "maxIoU",
+  "index": 0,
+  "quantile": 0.9,
+  "conf": 0.2,
+  "roi": false,
+  "mean": 0.05815127259120345,
+  "std": 0.08887153260900577
+ },
+ "feat2": {
+  "feature": "negMinDist",
+  "index": 1,
+  "quantile": 0.7,
+  "conf": 0.1,
+  "roi": false,
+  "mean": -0.5701897437125445,
+  "std": 0.3833632419556774
+ },
+ "w": 0.55,
+ "_출처": "tailgate_fuse.json",
+ "기대_F1": 91.36,
+ "det_conf_cache": 0.05,
+ "_주": "z-정규화 평균·표준편차를 상수로 동결 — 클립 하나만 보고 판정된다"
+}

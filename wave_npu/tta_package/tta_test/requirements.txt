@@ -1,0 +1,10 @@
+# TTA-26-03361 — 지표를 산출한 환경과 동일하게 고정한다(합의서 2.2: 시험 중 설정 변경 금지).
+#   설치:  pip install -r requirements.txt
+#   ※ qbruntime(= mobilint_qb_runtime) 은 pip 공개 패키지가 아니라 모빌린트 SDK 번들에 들어 있다.
+#      INSTALL.md §2 참조.
+numpy==2.4.6
+opencv-python-headless==5.0.0.93
+onnxruntime==1.30.0
+tqdm==4.70.1
+# torch/torchvision 은 CPU 판으로 별도 인덱스에서 받는다 — INSTALL.md §4 참조
+#   pip install torch==2.14.0 torchvision==0.29.0 --index-url https://download.pytorch.org/whl/cpu

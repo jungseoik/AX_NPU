@@ -1,0 +1,30 @@
+{
+ "tc": "TC2",
+ "item": "fire",
+ "level": "clip",
+ "signal": "pe",
+ "model": "pe_full.mxq",
+ "cats": [
+  "falldown",
+  "fire",
+  "smoke"
+ ],
+ "cat_index": 1,
+ "cat2cls": {
+  "falldown": 1,
+  "fire": 2,
+  "smoke": 3
+ },
+ "normal_class": 0,
+ "cat": "fire",
+ "rule": "zmean_margin",
+ "win": 13,
+ "thr": 1.8326701800427847,
+ "mask": "pipeline_mask.npz",
+ "_출처": "freeze_clip_thr (thr x K 동시 스윕, in-sample 최적)",
+ "prompts": "prompts_4cat.csv",
+ "기대_F1": 100.0,
+ "cls": 2,
+ "k": 1,
+ "_주": "클립 판정 전용 설정 — 메인(run_all.sh)은 <항목>.json 을 쓴다"
+}

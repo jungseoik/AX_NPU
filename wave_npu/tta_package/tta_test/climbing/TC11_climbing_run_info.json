@@ -1,0 +1,15 @@
+{
+ "name": "월담 탐지",
+ "n_videos": 100,
+ "n_targets": 100,
+ "start": "2026-10-06T13:29:27",
+ "end": "2026-10-06T13:31:31",
+ "elapsed_s": 123.9,
+ "npu": "ARIES x1 (device_ids=[0])",
+ "host": "mobilint",
+ "speed": "0.81 영상/s  (1.24 s/영상)",
+ "os": "Ubuntu 22.04.5 LTS",
+ "resolutions": "960x720",
+ "model_input": "640x640 (YOLO11)",
+ "sampling": "전 프레임"
+}
