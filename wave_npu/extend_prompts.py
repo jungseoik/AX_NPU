@@ -82,7 +82,9 @@ def extend(cfg: dict):
         sp = Spec(name=cfg.get("name", "extended"),
                   root=cfg.get("root", base_spec.root),
                   folders=tuple(cfg.get("folders", base_spec.folders)),
-                  prompt_csv=out_csv, normal_class=base_spec.normal_class, categories=cats)
+                  prompt_csv=out_csv, normal_class=base_spec.normal_class,
+                  label_format=cfg.get("label_format", base_spec.label_format),
+                  categories=cats)
         sp.save(cfg["out_spec"])
         print(f"[extend] wrote {cfg['out_spec']}  cats={sp.names}")
         for c in sp.names:

@@ -1,0 +1,37 @@
+{
+ "smoking": {
+  "f1": 0.578756621131865,
+  "thr": -0.012090658024420267,
+  "precision": 0.420140856472112,
+  "recall": 0.9297742744536008,
+  "pos_rate": 0.3386108583560813,
+  "trivial_f1": 0.5059138079485204,
+  "rule": "mean_margin",
+  "win": 49,
+  "n_prompts": 108,
+  "source": "pe",
+  "protocol": "smoking 영상 내"
+ },
+ "loitering": {
+  "f1": 0.9131365553032761,
+  "thr": 0.021304075122999956,
+  "precision": 0.8545410393394852,
+  "recall": 0.9803593815294609,
+  "pos_rate": 0.39978838336024947,
+  "trivial_f1": 0.5712126034373011,
+  "rule": "mean_margin",
+  "win": 37,
+  "n_prompts": 108,
+  "source": "pe",
+  "protocol": "loitering 영상 내"
+ },
+ "macro_f1": 0.7459465882175705,
+ "_spec": {
+  "name": "TTA_2종_흡연_배회",
+  "mask": "wave_npu/artifacts/mask_TTA_2종_흡연_배회.npz",
+  "protocols": {
+   "smoking": "smoking 영상 내",
+   "loitering": "loitering 영상 내"
+  }
+ }
+}

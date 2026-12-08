@@ -1,0 +1,51 @@
+{
+ "elv_falldown": {
+  "f1": 0.924899880269188,
+  "thr": 0.033807194042474585,
+  "precision": 0.916237218813906,
+  "recall": 0.933727909303101,
+  "pos_rate": 0.2705396811077784,
+  "trivial_f1": 0.42586577205033993,
+  "rule": "topmean_margin",
+  "win": 13,
+  "n_prompts": 590,
+  "source": "pe",
+  "protocol": "elv_falldown 영상 내"
+ },
+ "esc_falldown": {
+  "f1": 0.8390875462392109,
+  "thr": 0.028887314698600532,
+  "precision": 0.8762742783560468,
+  "recall": 0.8049285362247413,
+  "pos_rate": 0.2510206606457998,
+  "trivial_f1": 0.4013053797468354,
+  "rule": "topmean_margin",
+  "win": 61,
+  "n_prompts": 590,
+  "source": "pe",
+  "protocol": "esc_falldown 영상 내"
+ },
+ "elv_violence": {
+  "f1": 0.901973863739729,
+  "thr": 0.0480954465374612,
+  "precision": 0.8808480397962809,
+  "recall": 0.9241379310344827,
+  "pos_rate": 0.36072076917904927,
+  "trivial_f1": 0.5301907303093191,
+  "rule": "mean_margin",
+  "win": 61,
+  "n_prompts": 590,
+  "source": "pe",
+  "protocol": "elv_violence 영상 내"
+ },
+ "macro_f1": 0.8886537634160426,
+ "_spec": {
+  "name": "TTA_3종_엘쓰_에쓰_엘폭",
+  "mask": "wave_npu/artifacts/mask_3cat.npz",
+  "protocols": {
+   "elv_falldown": "elv_falldown 영상 내",
+   "esc_falldown": "esc_falldown 영상 내",
+   "elv_violence": "elv_violence 영상 내"
+  }
+ }
+}

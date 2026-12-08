@@ -1,0 +1,143 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>라벨 검수 — TTA 2종</title>
+<style>
+  :root{--bg:#14161a;--panel:#1c1f26;--line:#2c313b;--fg:#e6e9ef;--dim:#98a2b3;
+        --pos:#2ecc71;--neg:#6b7280;--evt:#f59e0b;--play:#ef4444;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,sans-serif}
+  .wrap{display:grid;grid-template-columns:320px 1fr;height:100vh}
+  .side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .side h1{font-size:15px;margin:0;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .filters{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+  .filters button{background:#252a33;color:var(--fg);border:1px solid var(--line);border-radius:6px;
+                  padding:5px 10px;cursor:pointer;font-size:12px}
+  .filters button.on{background:#3b82f6;border-color:#3b82f6}
+  #list{overflow-y:auto;flex:1;min-height:0}
+  .row{padding:7px 16px;border-bottom:1px solid #22262e;cursor:pointer;display:flex;
+       justify-content:space-between;gap:8px;font-size:12px}
+  .row:hover{background:#232833}
+  .row.sel{background:#1d4ed8}
+  .row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{font-size:10px;padding:1px 6px;border-radius:9px;white-space:nowrap}
+  .b-pos{background:rgba(46,204,113,.18);color:var(--pos)}
+  .b-neg{background:rgba(107,114,128,.25);color:#9aa4b2}
+  .warn{color:#f87171;font-weight:600}
+  .main{padding:18px 22px;overflow-y:auto;min-width:0}
+  video{width:100%;max-height:56vh;background:#000;border-radius:8px;display:block}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:12px;margin:10px 0 4px}
+  .meta b{color:var(--fg);font-weight:600}
+  #tl{width:100%;height:76px;display:block;margin-top:6px;cursor:pointer;border-radius:6px;background:#0f1115}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--dim);margin-top:8px;align-items:center}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .hint{color:var(--dim);font-size:12px;margin-top:14px;line-height:1.7}
+  kbd{background:#252a33;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:11px}
+</style>
+<div class="wrap">
+  <div class="side">
+    <h1>라벨 검수 — TTA 2종 (월담·따라들어가기)</h1>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+  </div>
+  <div class="main">
+    <video id="v" controls preload="metadata"></video>
+    <div class="meta" id="meta"></div>
+    <canvas id="tl"></canvas>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--evt)"></i>정답 이벤트 구간</span>
+      <span><i class="sw" style="background:var(--play)"></i>현재 재생 위치</span>
+      <span id="ratio"></span>
+    </div>
+    <div class="hint">
+      타임라인을 클릭하면 그 지점으로 이동합니다 ·
+      <kbd>←</kbd><kbd>→</kbd> 1프레임 · <kbd>Space</kbd> 재생/정지 · <kbd>J</kbd><kbd>K</kbd> 이전/다음 클립<br>
+      확인 포인트: <b>주황 구간에서 실제로 이벤트가 일어나는가</b>, 구간 밖은 정상인가.
+      라벨은 클립 파일명의 원본 프레임 좌표 + 원본 구간 json 에서 복원한 값입니다.
+    </div>
+  </div>
+</div>
+<script>
+const V=document.getElementById('v'), TL=document.getElementById('tl'),
+      LIST=document.getElementById('list'), META=document.getElementById('meta'),
+      RATIO=document.getElementById('ratio'), FIL=document.getElementById('filters');
+let rows=[], cur=null, labels=[], filt={item:'all', pol:'all'};
+
+function parseCSV(t){
+  const L=t.trim().replace(/^﻿/,'').split(/\r?\n/), H=L[0].split(',');
+  return L.slice(1).map(l=>{const c=l.split(','),o={};H.forEach((h,i)=>o[h.trim()]=c[i]);return o;});
+}
+function runs(v){const r=[];let s=null;
+  for(let i=0;i<=v.length;i++){const x=i<v.length?v[i]:0;
+    if(x&&s===null)s=i; else if(!x&&s!==null){r.push([s,i-1]);s=null;}}
+  return r;}
+
+async function load(){
+  rows=parseCSV(await (await fetch('MANIFEST.csv')).text());
+  const items=[...new Set(rows.map(r=>r.item))];
+  const mk=(txt,key,val)=>{const b=document.createElement('button');b.textContent=txt;
+    b.onclick=()=>{filt[key]=val;render();[...FIL.children].forEach(x=>{
+      if(x.dataset.k===key)x.classList.toggle('on',x.dataset.v===val)});};
+    b.dataset.k=key;b.dataset.v=val;if(filt[key]===val)b.classList.add('on');return b;};
+  FIL.append(mk('전체','item','all'),...items.map(i=>mk(i,'item',i)),
+             mk('양성','pol','1'),mk('음성','pol','0'),mk('양·음','pol','all'));
+  render(); if(rows.length) pick(0);
+}
+function view(){return rows.filter(r=>(filt.item==='all'||r.item===filt.item)
+                                   &&(filt.pol==='all'||r.is_pos===filt.pol));}
+function render(){
+  LIST.innerHTML='';
+  view().forEach((r,i)=>{
+    const d=document.createElement('div'); d.className='row'+(cur&&r.name===cur.name?' sel':'');
+    const ratio=(+r.event_frames)/(+r.frames_video||1);
+    const odd = (r.is_pos==='1'&&+r.event_frames===0)||(r.is_pos==='0'&&+r.event_frames>0);
+    d.innerHTML=`<span class="nm${odd?' warn':''}">${odd?'⚠ ':''}${r.name}</span>`+
+      `<span class="badge ${r.is_pos==='1'?'b-pos':'b-neg'}">${r.is_pos==='1'?'양성':'음성'} ${(ratio*100).toFixed(0)}%</span>`;
+    d.onclick=()=>pick(i); LIST.appendChild(d);
+  });
+}
+async function pick(i){
+  const v=view(); if(!v.length)return; cur=v[(i+v.length)%v.length];
+  V.src=`${cur.item}/${cur.name}.mp4`;
+  const txt=await (await fetch(`${cur.item}/${cur.name}.csv`)).text();
+  labels=parseCSV(txt).map(o=>+o[cur.event_col]);
+  const rs=runs(labels), fps=+cur.fps||15;
+  META.innerHTML=`<span><b>${cur.name}</b></span>`+
+    `<span>${cur.item} / ${cur.is_pos==='1'?'양성':'음성'}</span>`+
+    `<span>${cur.width}×${cur.height} · ${fps.toFixed(1)}fps · ${labels.length}프레임 (${(labels.length/fps).toFixed(1)}s)</span>`+
+    `<span>원본: ${cur.src}</span>`;
+  RATIO.textContent=`이벤트 ${cur.event_frames}/${cur.frames_video}프레임 (${(100*cur.event_frames/cur.frames_video).toFixed(1)}%) · 구간 ${rs.length}개: `+
+    rs.map(([a,b])=>`${(a/fps).toFixed(1)}~${(b/fps).toFixed(1)}s`).join(', ');
+  render(); draw();
+}
+function draw(){
+  const dpr=devicePixelRatio||1, W=TL.clientWidth, H=76;
+  TL.width=W*dpr; TL.height=H*dpr;
+  const g=TL.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  const n=labels.length||1, fps=+cur?.fps||15, top=16, bh=34;
+  g.fillStyle='#0f1115'; g.fillRect(0,0,W,H);
+  g.fillStyle='#1a1e26'; g.fillRect(0,top,W,bh);                    // 트랙
+  g.fillStyle=getComputedStyle(document.body).getPropertyValue('--evt');
+  runs(labels).forEach(([a,b])=>g.fillRect(a/n*W,top,Math.max((b-a+1)/n*W,2),bh));
+  g.strokeStyle='#39404d'; g.fillStyle='#8b94a3'; g.font='10px system-ui';
+  const step=Math.max(1,Math.round(n/fps/8));                        // 초 눈금
+  for(let s=0;s<=n/fps;s+=step){const x=s*fps/n*W;
+    g.beginPath();g.moveTo(x,top+bh);g.lineTo(x,top+bh+4);g.stroke();
+    g.fillText(s+'s',x+2,top+bh+15);}
+  if(V.duration){const x=V.currentTime/V.duration*W;
+    g.strokeStyle=getComputedStyle(document.body).getPropertyValue('--play');g.lineWidth=2;
+    g.beginPath();g.moveTo(x,4);g.lineTo(x,top+bh+6);g.stroke();
+    g.fillStyle=g.strokeStyle;g.fillText(`${V.currentTime.toFixed(2)}s / f${Math.round(V.currentTime*fps)}`,Math.min(x+4,W-90),12);}
+}
+TL.onclick=e=>{const r=TL.getBoundingClientRect();
+  if(V.duration)V.currentTime=(e.clientX-r.left)/r.width*V.duration;};
+V.ontimeupdate=draw; V.onloadedmetadata=draw; addEventListener('resize',draw);
+addEventListener('keydown',e=>{
+  const v=view(), i=v.findIndex(r=>r.name===cur?.name), fps=+cur?.fps||15;
+  if(e.key==='ArrowRight'){V.currentTime+=1/fps;e.preventDefault();}
+  else if(e.key==='ArrowLeft'){V.currentTime-=1/fps;e.preventDefault();}
+  else if(e.key===' '){V.paused?V.play():V.pause();e.preventDefault();}
+  else if(e.key==='j'||e.key==='J')pick(i-1);
+  else if(e.key==='k'||e.key==='K')pick(i+1);
+});
+load();
+</script>

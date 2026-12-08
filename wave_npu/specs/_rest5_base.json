@@ -1,0 +1,63 @@
+{
+ "name": "TTA_rest5",
+ "root": "eval/datasets",
+ "folders": [
+  "loitering",
+  "smoking",
+  "crowd",
+  "walljump",
+  "tailgate"
+ ],
+ "prompt_csv": "wave_npu/specs/prompts_rest5.csv",
+ "normal_class": 0,
+ "label_format": "csv",
+ "categories": {
+  "falldown": {
+   "cls": 1,
+   "source": "pe"
+  },
+  "fire": {
+   "cls": 2,
+   "source": "pe"
+  },
+  "smoke": {
+   "cls": 3,
+   "source": "pe"
+  },
+  "loitering": {
+   "source": "pe",
+   "cls": 7,
+   "eval_folders": [
+    "loitering"
+   ]
+  },
+  "smoking": {
+   "source": "pe",
+   "cls": 8,
+   "eval_folders": [
+    "smoking"
+   ]
+  },
+  "crowd": {
+   "source": "pe",
+   "cls": 9,
+   "eval_folders": [
+    "crowd"
+   ]
+  },
+  "walljump": {
+   "source": "pe",
+   "cls": 10,
+   "eval_folders": [
+    "walljump"
+   ]
+  },
+  "tailgate": {
+   "source": "pe",
+   "cls": 11,
+   "eval_folders": [
+    "tailgate"
+   ]
+  }
+ }
+}

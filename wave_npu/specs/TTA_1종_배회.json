@@ -1,0 +1,19 @@
+{
+ "name": "TTA_1종_배회",
+ "root": "eval/datasets/TTA_1종_배회",
+ "folders": [
+  "loitering"
+ ],
+ "prompt_csv": "wave_npu/specs/prompts_rest5.csv",
+ "normal_class": 0,
+ "label_format": "csv",
+ "categories": {
+  "loitering": {
+   "cls": 7,
+   "source": "pe",
+   "eval_folders": [
+    "loitering"
+   ]
+  }
+ }
+}

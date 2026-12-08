@@ -7,7 +7,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .gt import CATEGORIES, FOLDERS, frame_labels, load_labels, video_key
+from .gt import (CATEGORIES, FOLDERS, frame_labels, frame_labels_csv,
+                 load_labels, load_labels_csv, video_key)
 
 
 @dataclass
@@ -34,9 +35,14 @@ class Dataset:
 
 
 def load(emb_dir="wave_npu/cache/emb_tta", root="eval/datasets/TTA_인증용",
-         fps_sample: float = 0.0, categories=CATEGORIES, folders=FOLDERS) -> Dataset:
-    """fps_sample>0 이면 그 fps 로 균등 서브샘플(재디코딩 없음), 0 이면 전 프레임."""
-    labels = load_labels(root, categories, folders)
+         fps_sample: float = 0.0, categories=CATEGORIES, folders=FOLDERS,
+         label_format: str = "json") -> Dataset:
+    """fps_sample>0 이면 그 fps 로 균등 서브샘플(재디코딩 없음), 0 이면 전 프레임.
+
+    label_format: "json"(초 단위 구간) | "csv"(프레임 0/1) — 스펙의 값을 그대로 넘긴다.
+    """
+    csv_mode = label_format == "csv"
+    labels = (load_labels_csv if csv_mode else load_labels)(root, categories, folders)
     E, L, V, F, keys, folder_list = [], [], [], [], [], []
     for f in folders:
         for p in sorted(glob.glob(os.path.join(emb_dir, f, "*.npz"))):
@@ -47,12 +53,15 @@ def load(emb_dir="wave_npu/cache/emb_tta", root="eval/datasets/TTA_인증용",
             emb = z["emb"].astype(np.float32)
             fr = z["frames"].astype(np.int32)
             fps = float(z["fps"])
+            ent = labels[key]
+            lab = (frame_labels_csv(ent, len(fr), categories) if csv_mode
+                   else frame_labels(ent["events"], fr, fps, categories))
             if fps_sample > 0:
                 n = max(1, int(round(len(fr) / fps * fps_sample)))
                 sel = np.floor(np.arange(n) * len(fr) / n).astype(int)
-                emb, fr = emb[sel], fr[sel]
+                emb, fr, lab = emb[sel], fr[sel], lab[sel]
             E.append(emb)
-            L.append(frame_labels(labels[key]["events"], fr, fps, categories))
+            L.append(lab)
             V.append(np.full(len(fr), len(keys), np.int32))
             F.append(fr)
             keys.append(key)
@@ -63,9 +72,14 @@ def load(emb_dir="wave_npu/cache/emb_tta", root="eval/datasets/TTA_인증용",
                    np.concatenate(F), keys, np.asarray(folder_list), tuple(categories))
 
 
-def load_text(path="wave_npu/cache/text_feats.npz"):
+def load_text(path="wave_npu/cache/text_feats.npz", with_extra=False):
+    """(emb, cls, prompt[, extra]). extra=True 인 항목은 텍스트가 아니라 외부 임베딩."""
     z = np.load(path, allow_pickle=True)
-    return z["emb"].astype(np.float32), z["cls"].astype(np.int32), list(z["prompt"])
+    out = (z["emb"].astype(np.float32), z["cls"].astype(np.int32), list(z["prompt"]))
+    if with_extra:
+        ex = z["extra"].astype(bool) if "extra" in z else np.zeros(len(out[1]), bool)
+        return out + (ex,)
+    return out
 
 
 def load_person(person_dir="wave_npu/cache/person_tta", root="eval/datasets/TTA_인증용",

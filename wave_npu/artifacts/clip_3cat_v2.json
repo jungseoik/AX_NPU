@@ -1,0 +1,45 @@
+{
+ "elv_falldown": {
+  "rule": "mean_margin",
+  "win": 13,
+  "k": 25,
+  "thr": 0.08211851002538906,
+  "precision": 0.9677,
+  "recall": 1.0,
+  "f1_score": 98.36,
+  "TP": 60,
+  "FP": 2,
+  "FN": 0,
+  "n": 150,
+  "protocol": "elv_falldown 영상 내"
+ },
+ "esc_falldown": {
+  "rule": "iou_std",
+  "win": 25,
+  "k": 15,
+  "thr": -0.0823942052529139,
+  "precision": 0.9194,
+  "recall": 0.95,
+  "f1_score": 93.44,
+  "TP": 57,
+  "FP": 5,
+  "FN": 3,
+  "n": 150,
+  "protocol": "esc_falldown 영상 내"
+ },
+ "elv_violence": {
+  "rule": "mean_margin",
+  "win": 25,
+  "k": 91,
+  "thr": 0.07173898816108704,
+  "precision": 0.9672,
+  "recall": 0.9833,
+  "f1_score": 97.52,
+  "TP": 59,
+  "FP": 2,
+  "FN": 1,
+  "n": 150,
+  "protocol": "elv_violence 영상 내"
+ },
+ "macro_f1": 96.44
+}

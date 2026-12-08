@@ -1,0 +1,12 @@
+{
+ "conf": 0.2,
+ "feature": "maxIoU",
+ "agg": "q90",
+ "thr": 0.005453845467293418,
+ "precision": 0.8718,
+ "recall": 0.85,
+ "f1_score": 86.08,
+ "TP": 34,
+ "FP": 5,
+ "FN": 6
+}

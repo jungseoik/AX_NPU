@@ -1,0 +1,104 @@
+{
+  "_설명": [
+    "남은 5종 프롬프트: T5 배회 / T7 흡연 / T8 군중혼잡 / T11 월담 / T12 따라들어가기.",
+    "기존 풀의 climbing(침대·선반·칸막이벽) 문구는 지하철 게이트 월담과 맥락이 달라 새로 쓴다.",
+    "smoking 은 기존 4개에 문구 보강 + 하드네거티브 신설(기존엔 하드네거티브가 없었다).",
+    "cls 7~11 은 미사용 번호."
+  ],
+  "name": "TTA_rest5",
+  "base_csv": "third_party/PIA_Wave/data/text_features_tuningfree_v2_soil최종.csv",
+  "out_csv": "wave_npu/specs/prompts_rest5.csv",
+  "out_spec": "wave_npu/specs/_rest5_base.json",
+  "root": "eval/datasets",
+  "folders": ["loitering", "smoking", "crowd", "walljump", "tailgate"],
+  "label_format": "csv",
+
+  "categories": {
+    "loitering": {
+      "cls": 7, "source": "pe", "eval_folders": ["loitering"],
+      "phrases": [
+        "A person is loitering in the same spot",
+        "Someone keeps pacing back and forth in one area",
+        "A person has been standing in the same place for a long time",
+        "Someone is wandering around aimlessly in the area",
+        "A person lingers near the same location without leaving",
+        "Someone is hanging around the area with no clear purpose",
+        "A person repeatedly walks up and down the same stretch",
+        "Someone is idling in the corner of the area"
+      ]
+    },
+    "smoking": {
+      "cls": 8, "source": "pe", "eval_folders": ["smoking"],
+      "phrases": [
+        "Someone is smoking a cigarette",
+        "Someone is lighting a cigarette",
+        "Someone is exhaling cigarette smoke",
+        "Someone is holding a cigarette in their hand",
+        "A person is puffing on a cigarette",
+        "Someone raises a cigarette to their mouth",
+        "A person is standing and smoking",
+        "Someone holds a lit cigarette between their fingers"
+      ]
+    },
+    "crowd": {
+      "cls": 9, "source": "pe", "eval_folders": ["crowd"],
+      "phrases": [
+        "The area is densely packed with people",
+        "A large crowd fills the entire space",
+        "People are crammed shoulder to shoulder",
+        "The place is severely congested with people",
+        "A dense mass of people occupies the area",
+        "Crowds of people are jammed together",
+        "The walkway is overflowing with people",
+        "So many people that there is barely room to move"
+      ]
+    },
+    "walljump": {
+      "cls": 10, "source": "pe", "eval_folders": ["walljump"],
+      "phrases": [
+        "Someone is climbing over a fare gate",
+        "A person is jumping over a ticket barrier",
+        "Someone is vaulting over the gate",
+        "A person is hoisting themselves over a turnstile",
+        "Someone climbs over the barrier instead of passing through",
+        "A person swings their legs over the gate",
+        "Someone is scaling over a fence",
+        "A person is climbing across the top of a gate"
+      ]
+    },
+    "tailgate": {
+      "cls": 11, "source": "pe", "eval_folders": ["tailgate"],
+      "phrases": [
+        "Someone follows closely behind another person through the gate",
+        "Two people pass through the gate together on one entry",
+        "A person slips through the gate right behind someone else",
+        "Someone tailgates another person through the barrier",
+        "A person enters the gate without their own authorization by following",
+        "Two people squeeze through a single gate opening at once",
+        "Someone piggybacks on another person's gate entry",
+        "A person walks through the gate immediately behind the person ahead"
+      ]
+    }
+  },
+
+  "normal_extra": [
+    "A person walks straight through the area without stopping",
+    "Someone is waiting in an orderly line",
+    "A person stands briefly and then moves on",
+    "Someone is checking a sign and walking away",
+    "A person is holding a phone up to their ear",
+    "Someone is drinking from a cup",
+    "Someone is eating a snack",
+    "A person is chewing something",
+    "Only a handful of people are spread out in the area",
+    "A few people walk past with plenty of space between them",
+    "The area is nearly empty of people",
+    "People are queued in a neat single line",
+    "Someone taps a card and walks through the gate normally",
+    "A person passes through the open gate on foot",
+    "Someone pushes a stroller through the wide gate",
+    "A person walks through the gate one at a time",
+    "Two people walk side by side with clear space between them",
+    "Someone stops at the gate and waits their turn"
+  ]
+}

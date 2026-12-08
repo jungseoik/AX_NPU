@@ -1,0 +1,10 @@
+{
+ "conf": 0.2,
+ "var_thr": 0.3,
+ "f1_score": 57.14,
+ "precision": 0.4,
+ "recall": 1.0,
+ "TP": 40,
+ "FP": 60,
+ "FN": 0
+}

@@ -1,0 +1,11 @@
+{
+ "name": "TTA_1종_흡연HF",
+ "root": "eval/datasets/TTA_1종_흡연HF",
+ "folders": ["smoking"],
+ "prompt_csv": "wave_npu/specs/prompts_rest5.csv",
+ "normal_class": 0,
+ "label_format": "csv",
+ "categories": {
+  "smoking": {"cls": 8, "source": "pe", "eval_folders": ["smoking"]}
+ }
+}

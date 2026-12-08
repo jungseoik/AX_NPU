@@ -1,0 +1,23 @@
+{
+ "loitering": {
+  "f1": 0.9452100840336135,
+  "thr": 0.006759523081460161,
+  "precision": 0.9134615384615384,
+  "recall": 0.9792450201977991,
+  "pos_rate": 0.39978838336024947,
+  "trivial_f1": 0.5712126034373011,
+  "rule": "mean_margin",
+  "win": 61,
+  "n_prompts": 128,
+  "source": "pe",
+  "protocol": "loitering 영상 내"
+ },
+ "macro_f1": 0.9452100840336135,
+ "_spec": {
+  "name": "TTA_1종_배회",
+  "mask": "wave_npu/artifacts/mask_loiter.npz",
+  "protocols": {
+   "loitering": "loitering 영상 내"
+  }
+ }
+}

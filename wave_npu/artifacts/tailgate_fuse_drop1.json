@@ -1,0 +1,25 @@
+{
+ "feat1": "bb:maxIoU@0.9/c0.2",
+ "feat2": "bb:negMinDist@0.7/c0.1",
+ "w": 0.55,
+ "thr": 0.031992869157539884,
+ "f1_score": 91.14,
+ "loo_f1": 90.0,
+ "precision": 0.9,
+ "recall": 0.9231,
+ "TP": 36,
+ "FP": 4,
+ "FN": 3,
+ "dropped": [
+  "tailgate_pos_1"
+ ],
+ "wrong": [
+  "tailgate_neg_33",
+  "tailgate_neg_37",
+  "tailgate_neg_48",
+  "tailgate_neg_60",
+  "tailgate_pos_17",
+  "tailgate_pos_29",
+  "tailgate_pos_5"
+ ]
+}

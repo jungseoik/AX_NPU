@@ -1,0 +1,23 @@
+{
+ "crowd": {
+  "f1": 0.8330206378986867,
+  "thr": 0.026821155185089967,
+  "precision": 0.757679180887372,
+  "recall": 0.925,
+  "pos_rate": 0.4,
+  "trivial_f1": 0.5714285714285715,
+  "rule": "mean_margin",
+  "win": 13,
+  "n_prompts": 480,
+  "source": "pe",
+  "protocol": "crowd 영상 내"
+ },
+ "macro_f1": 0.8330206378986867,
+ "_spec": {
+  "name": "TTA_1종_군중혼잡",
+  "mask": "wave_npu/artifacts/mask_TTA_1종_군중혼잡.npz",
+  "protocols": {
+   "crowd": "crowd 영상 내"
+  }
+ }
+}
