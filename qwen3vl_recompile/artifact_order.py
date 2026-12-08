@@ -78,33 +78,57 @@ def resolve_vision_order(mxq: str, model_dir: str | None = None):
     return order
 
 
-_CURRENT = {"vp": None, "md": None}
 _INSTALLED = False
 
 
-def install(model_dir: str):
-    """벤더 런타임에 위 두 가지를 끼워 넣는다.
+def _vision_mxq(model_dir: Path) -> str:
+    """모델 디렉토리의 비전 mxq 경로. **가중치는 읽지 않는다**
+    (`load_support()` 를 쓰면 config 한 줄 보자고 safetensors 1.2GB 를 로드한다)."""
+    cfg = json.loads((model_dir / "config.json").read_text())
+    return str(model_dir / cfg["vision_config"]["mxq_path"])
 
-    모델을 바꿔 가며 쓰므로(baseline → candidate) 현재 대상만 갈아끼운다.
-    벤더 산출물에 대해서는 두 함수 모두 **원래 동작과 같다**
-    (이름 매칭이 성공하고, 입력 순서도 이미 벤더 순서라 재배열이 항등이다).
+
+def install(model_dir: str):
+    """벤더 런타임에 세 가지 어댑터를 끼워 넣는다.
+
+    ★ **벤더 산출물에 대해서는 전부 항등이다** — 이름 매칭이 성공하고, 입력 순서도
+      이미 벤더 순서라 재배열이 항등이며, rope 이름도 그대로 걸린다. 그래서 벤더
+      배치32 빌드와 우리 재컴파일본을 **같은 코드로** 서빙할 수 있다
+      (실측: baseline 을 어댑터 올린 채 돌려도 단건 210ms / 라벨 동일).
+
+    여러 모델 디렉토리를 한 프로세스에서 쓰더라도 섞이지 않도록, 비전 입력 순서는
+    **Classifier 인스턴스가 실제로 연 mxq** 기준으로 정한다.
     """
     global _INSTALLED
     import pia_vlm.runtime as R
     from pia_vlm.support import VisionInputs
     md = Path(model_dir)
-    cfg = R.load_support(md)[0]
-    _CURRENT["md"] = str(md)
-    _CURRENT["vp"] = str(md / cfg.vision_config.mxq_path)
+    if _INSTALLED:
+        return _vision_mxq(md)
 
-    if not _INSTALLED:
-        R.vision_order = lambda p: resolve_vision_order(str(p), _CURRENT["md"])
-        _patch_decoder_inputs(R)
-        orig = VisionInputs._prepare_dynamic_npu_inputs
-        VisionInputs._prepare_dynamic_npu_inputs = (
-            lambda self, h, g: order_vision_inputs(_CURRENT["vp"], orig(self, h, g)))
-        _INSTALLED = True
-    return _CURRENT["vp"]
+    R.vision_order = lambda p: resolve_vision_order(str(p), str(Path(p).parent))
+    _patch_decoder_inputs(R)
+
+    orig_prep = VisionInputs._prepare_dynamic_npu_inputs
+
+    def prep(self, hidden, grid):
+        out = orig_prep(self, hidden, grid)
+        vp = getattr(self, "_mxq_path", None)
+        return order_vision_inputs(vp, out) if vp else out
+
+    VisionInputs._prepare_dynamic_npu_inputs = prep
+
+    orig_init = R.Classifier.__init__
+
+    def init(self, model_dir, *a, **k):
+        orig_init(self, model_dir, *a, **k)
+        # Classifier 가 실제로 연 비전 mxq 를 그 인스턴스의 VisionInputs 에 붙여 둔다
+        vp = k.get("vision_path") or _vision_mxq(Path(model_dir))
+        self.visual._mxq_path = str(vp)
+
+    R.Classifier.__init__ = init
+    _INSTALLED = True
+    return _vision_mxq(md)
 
 
 def _patch_decoder_inputs(R):

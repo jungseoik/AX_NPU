@@ -1,0 +1,100 @@
+fire:
+  aliases:
+  - fire_ret
+  - 화재_ret
+  - fire_pe_vqa
+  - 화재_pe_vqa
+  text: 'Is there an UNCONTROLLED or HAZARDOUS fire in this image? Answer "yes" only when visible flames
+    or glowing burning embers actually appear in the image.
+
+
+    Answer "yes" only for dangerous or unintended fire, for example:
+
+    - a building, vehicle, or structure on fire
+
+    - burning trash, debris, or vegetation that is spreading or unattended
+
+    - flames escaping their intended container
+
+
+    Answer "no" for controlled flames that are intended and contained, for example:
+
+    - a cooking fire: charcoal grill, brazier, stove, barbecue, or food cart burner
+
+    - a candle, torch, lantern, or gas burner in normal use
+
+    - lights, headlights, sunlight, reflections, or fire-fighting equipment
+
+    - smoke or haze without any visible flame
+
+
+    Answer with exactly one word, "yes" or "no". Do not explain. Do not describe the images.'
+smoke:
+  aliases:
+  - smoke_ret
+  - 연기_ret
+  - smoke_pe_vqa
+  - 연기_pe_vqa
+  text: 'Answer "yes" if there is any real smoke present, INCLUDING:
+
+    - vehicle smoke or exhaust — including black/dark exhaust (e.g. diesel) as well as white or gray exhaust
+
+    - cigarette or vape smoke
+
+    - a smoke plume from burning or fire
+
+
+    Answer "no" if there is NO real smoke — for example the image only shows:
+
+    - smoke from a cooking grill, brazier, barbecue, or food cart
+
+    - a bright halo centred on a lamp or signboard, where the glow surrounds the light source rather than
+    rising from the ground
+
+    - clouds in the sky
+
+    - fog, mist, sea fog, haze, or steam
+
+    - screen blur or haze caused by water drops or a dirty/wet lens
+
+    - generally low-contrast, washed-out, or overexposed imagery
+
+    - headlight or taillight beams or their reflections, which are light, not smoke
+
+
+    Answer with exactly one word, "yes" or "no". Do not explain. Do not describe the images.'
+falldown:
+  aliases:
+  - falldown_ret
+  - 쓰러짐_ret
+  - falldown_pe_vqa
+  - 쓰러짐_pe_vqa
+  text: 'Determine whether any person in the image has fallen.
+
+
+    Definition: a fall means at least one person is lying horizontally / parallel to the ground or any
+    surface.
+
+
+    Rules:
+
+    - Output `no` if a person is bent over, crouched toward the ground or an object (for example picking
+    something up, handling bags, or searching). The torso is angled, not horizontal, so this is not a
+    fall.
+
+    - Output `yes` if at least one person is lying horizontally (body roughly parallel to the surface),
+    REGARDLESS of whether it looks intentional or controlled. A horizontal body counts as a fall.
+
+    - Output `no` if every visible person is upright or semi-upright: standing, walking, sitting (including
+    sitting on the ground), crouching, squatting, kneeling. A vertical torso is not a fall.
+
+    - Ignore intent and context entirely. Only horizontal lying = yes; sitting or upright = no.
+
+
+    Answer with exactly one word, "yes" or "no". Do not explain. Do not describe the images.'
+__meta__:
+  출처: PIA-SPACE-LAB/2stage_prompts · variant=ax_npu (운영 문안 그대로)
+  snapshot: 59c5c44748703c737592c7a136a1ebab28473795
+  범위: 2차 판정(VQA)은 화재·연기·쓰러짐 3종에만 적용한다 — 운영 2단계 파이프라인의 범위 그대로다.
+  비고: 침입은 2차 판정 대상이 아니라 1차(사람검출)로 끝난다. 합의서 TC10 사전조건에 따라 시험 중 변경하지 않는다.
+  판정: 모델 출력 첫 토큰이 'yes' 이면 2차 판정 통과(경보 생성).

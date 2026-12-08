@@ -1,0 +1,29 @@
+{
+ "tc": "TC3",
+ "item": "smoke",
+ "level": "frame",
+ "signal": "pe",
+ "model": "pe_full.mxq",
+ "cats": [
+  "falldown",
+  "fire",
+  "smoke"
+ ],
+ "cat_index": 2,
+ "cat2cls": {
+  "falldown": 1,
+  "fire": 2,
+  "smoke": 3
+ },
+ "normal_class": 0,
+ "cat": "smoke",
+ "rule": "topmean_margin",
+ "win": 71,
+ "thr": -0.01791861094534397,
+ "mask": "pipeline_mask.npz",
+ "_출처": "pipeline_4cat.json",
+ "prompts": "prompts_4cat.csv",
+ "기대_F1": 91.53,
+ "cls": 3,
+ "_tuning": "프레임 단위(이벤트 구간 기준) 평가에 맞춰 재동결. 이전 값은 클립 단위 F1 최대화로 뽑은 것이라 프레임 평가에서는 최적이 아니었다. 이전 win=25 thr=-0.008781"
+}

@@ -1,0 +1,23 @@
+{
+ "smoking": {
+  "f1": 0.9873417721518987,
+  "thr": 1.9999557733535767,
+  "precision": 1.0,
+  "recall": 0.975,
+  "pos_rate": 0.4,
+  "trivial_f1": 0.5714285714285715,
+  "rule": "zmean_margin",
+  "win": 25,
+  "n_prompts": 62,
+  "source": "pe",
+  "protocol": "smoking 영상 내"
+ },
+ "macro_f1": 0.9873417721518987,
+ "_spec": {
+  "name": "TTA_1종_흡연HF",
+  "mask": "wave_npu/artifacts/mask_smokehf.npz",
+  "protocols": {
+   "smoking": "smoking 영상 내"
+  }
+ }
+}

@@ -6,27 +6,27 @@
   "esc_falldown",
   "elv_violence"
  ],
- "prompt_csv": "third_party/PIA_Wave/data/text_features_tuningfree_v2_soil최종.csv",
+ "prompt_csv": "wave_npu/specs/prompts_3cat.csv",
  "normal_class": 0,
  "label_format": "csv",
  "categories": {
   "elv_falldown": {
-   "cls": 4,
    "source": "pe",
+   "cls": 4,
    "eval_folders": [
     "elv_falldown"
    ]
   },
   "esc_falldown": {
-   "cls": 5,
    "source": "pe",
+   "cls": 5,
    "eval_folders": [
     "esc_falldown"
    ]
   },
   "elv_violence": {
-   "cls": 6,
    "source": "pe",
+   "cls": 6,
    "eval_folders": [
     "elv_violence"
    ]

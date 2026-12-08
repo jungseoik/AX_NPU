@@ -26,9 +26,13 @@ RULES_FAST = ("mean_margin", "zmean_margin")
 def run_pe(spec, cats, a, log=print):
     """PE 유사도 기반 카테고리들 → {cat: result}. 프롬프트 선택은 macro 기준 1회."""
     ds = data.load(a.emb, spec.root, fps_sample=a.opt_fps, categories=cats,
-                   folders=spec.folders)
-    temb, cls, _ = data.load_text(a.text)
-    space = prompts.build(spec.prompt_csv)
+                   folders=spec.folders, label_format=spec.label_format)
+    temb, cls, plist, extra = data.load_text(a.text, with_extra=True)
+    # text_feats 에 외부 임베딩(텍스트 없이 붙인 것)이 섞여 있으면 프롬프트 공간에도 알려준다
+    # — 순서는 CSV 먼저, 외부가 뒤 (wave_npu.text 가 그렇게 저장한다).
+    space = prompts.build(spec.prompt_csv,
+                          extra_prompts=[plist[i] for i in np.where(extra)[0]],
+                          extra_cls=cls[extra])
     sims = sims_matrix(ds.emb, temb)
     log(f"[pe] 탐색: frames={len(ds.emb)} prompts={len(temb)} cats={cats}")
 
@@ -39,7 +43,8 @@ def run_pe(spec, cats, a, log=print):
     log(f"[pe] 선택 프롬프트 {int(mask.sum())}개\n" + optimize.describe(space, state))
 
     # 최종 평가: 전 프레임 + 카테고리별 규칙·창 재선택
-    dsf = data.load(a.emb, spec.root, fps_sample=a.fps, categories=cats, folders=spec.folders)
+    dsf = data.load(a.emb, spec.root, fps_sample=a.fps, categories=cats,
+                    folders=spec.folders, label_format=spec.label_format)
     te, cl = temb[mask], cls[mask]
     simsf = sims_matrix(dsf.emb, te)
     out = {}

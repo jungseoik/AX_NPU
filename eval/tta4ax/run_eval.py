@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """추출한 프레임을 두 서버에 보내고 정답과 대조한다."""
-import base64, json, time, sys
+import base64, json, os, time, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import requests
 
-SERVERS = {"bs32": "http://localhost:8110", "ft": "http://localhost:8111"}
+#: 평가할 서버. `AX_EVAL_SERVERS="이름=URL,이름=URL"` 로 덮어쓸 수 있다.
+_DEFAULT_SERVERS = {"bs32": "http://localhost:8110", "ft": "http://localhost:8111"}
+SERVERS = (
+    {kv.split("=", 1)[0]: kv.split("=", 1)[1]
+     for kv in os.environ["AX_EVAL_SERVERS"].split(",") if kv.strip()}
+    if os.environ.get("AX_EVAL_SERVERS") else _DEFAULT_SERVERS
+)
 PROMPTS = {c: Path(f"/tmp/ax_eval/user_{c}.txt").read_text().strip()
            for c in ("fire", "smoke", "falldown")}
 INDEX = json.loads(Path("/tmp/ax_eval/index.json").read_text())
@@ -37,7 +43,9 @@ def main():
         out[tag] = res
         bad = sum(1 for r in res if r["answer"].startswith("<error"))
         print(f"  {tag}: {len(res)}건 {el:.1f}s ({el/len(res)*1000:.0f}ms/건) 오류 {bad}", flush=True)
-    Path("/tmp/ax_eval/raw.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    dst = Path(os.environ.get("AX_EVAL_OUT", "/tmp/ax_eval/raw.json"))
+    dst.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    print(f"  저장 {dst}")
     print("=== EVAL_DONE ===")
 
 

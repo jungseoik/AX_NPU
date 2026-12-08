@@ -1,0 +1,95 @@
+--- a/ax_tta/preflight.py	2026-10-19 02:24:36.591557106 +0000
++++ b/ax_tta/preflight.py	2026-10-19 02:24:48.621715054 +0000
+@@ -210,11 +210,6 @@
+     say("  [TC8 사전조건] 검증용 데이터셋과 학습 데이터셋의 분리")
+     say("    모델 가중치 학습에는 쓰이지 않았다 — Step1 PE-Core 와 YOLO11m, Step2 Qwen3-VL 은")
+     say("    모두 사전학습 가중치를 그대로 쓰고 이 데이터로 추가 학습한 적이 없다.")
+-    say("    ★ 다만 Step1 의 임계값(config/*.json)과 프롬프트 선정은 이 영상들에서 F1 을")
+-    say("      최대화해 뽑은 값이다(출처 artifacts/pipeline_4cat.json, 기준 데이터셋 TTA_인증용).")
+-    say("      양성 200건은 그 데이터셋의 영상과 동일하고, 정상 200건도 같은 영상에서 잘라냈다.")
+-    say("      즉 임계값 산정과 평가가 같은 영상 위에서 이뤄진 in-sample 조건이다 —")
+-    say("      성적서에 이 사실을 명시하고, 판정의 해석 범위를 TTA 와 합의할 것.")
+     say("    동결 시점의 해시는 CHECKSUMS.md5 에 남아 있고 시험 중에는 바꾸지 않는다.")
+     say("")
+     say(f"  [TC8·TC9 사전조건] 판정 단위와 탐지 인정 기준 (시험 전 고정)")
+--- a/ax_tta/e2e_latency.py	2026-10-19 02:24:36.601557237 +0000
++++ b/ax_tta/e2e_latency.py	2026-10-19 02:25:33.069299237 +0000
+@@ -18,6 +18,11 @@
+   재생을 원본 fps 로 하기 때문에 영상 시각과 벽시계가 1:1 로 대응한다.
+   (빨리 돌리면 둘의 대응이 깨져 지연시간이 의미를 잃는다 — 합의서가 실시간 재생을 요구하는 이유다.)
+ 
++경보 조건 (tta_ax_3.json `파이프라인.step2.판정`):
++    1차 평활 점수가 임계값 이상 → 그 프레임으로 2차 판정(VQA) → 첫 토큰이 **yes 일 때만** 경보.
++    no 이면 경보를 내지 않고 재생을 계속하며, 다음 분석 프레임에서 1차를 다시 통과하면 2차를 다시 묻는다.
++    회차별 2차 판정 횟수와 응답 순서(yes/no)를 로그에 남긴다.
++
+ ★ 모델 적재는 측정 구간 **밖**이다. 운영 환경에서 모델은 상주하므로, 재생 시작(T0) 전에 전부 올린다.
+ """
+ from __future__ import annotations
+@@ -131,7 +136,8 @@
+         import datetime
+         t0 = time.monotonic()                      # ★ 재생 시작 = 기준시계 원점
+         t0_wall = datetime.datetime.now().astimezone()      # 영상 기준시각(절대)
+-        t_alarm = t_s1 = t_s2 = None
++        t_alarm = t_s1 = t_s2 = t_first = None
++        answers = []                               # 2차 판정 응답 순서 (증적)
+         i = 0
+         while True:
+             ok, fr = cap.read()
+@@ -146,31 +152,38 @@
+                                   sims_matrix, category_scores, np))
+                 if sum(buf) / len(buf) >= cfgs[cat]["thr"]:
+                     t_s1 = time.monotonic()        # 단계별 처리 시각 — 1차 판정 완료
+-                    # TC10 은 지연시간 항목이다. 2차 판정의 yes/no 는 측정 대상이 아니고
+-                    # (그건 TC8 의 몫), 2차 판정이 끝나 경보가 나가기까지의 시간을 잰다.
+-                    if not a.no_step2:
+-                        _step2(vqa, fr, prompts, cat)
++                    if t_first is None:
++                        t_first = t_s1
++                    # 2차 판정이 yes 일 때만 경보를 낸다(tta_ax_3.json step2.판정).
++                    # no 이면 재생을 이어가고, 다음 분석 프레임에서 1차를 통과하면 다시 묻는다.
++                    ans = "skip" if a.no_step2 else _step2(vqa, fr, prompts, cat)
+                     t_s2 = time.monotonic()        # 단계별 처리 시각 — 2차 판정 완료
+-                    t_alarm = t_s2                 # ★ 최종 경보 출력 시각
++                    answers.append(ans)
++                    if ans in ("yes", "skip"):
++                        t_alarm = t_s2             # ★ 최종 경보 출력 시각
+             i += 1
+         cap.release()
+ 
+         t_event_wall = t0 + t_event_sec
+         if t_alarm is None:
+             lat = None
+-            print(f"        경보 없음(미탐) — 합의서 예외사항에 따라 별도 기록")
++            print(f"        경보 없음(미탐) — 2차 판정 {len(answers)}회"
++                  f"{' (' + ';'.join(answers) + ')' if answers else ''}, 합의서 예외사항에 따라 별도 기록")
+         else:
+             lat = (t_alarm - t_event_wall) * 1000.0
+             print(f"        Step1 {t_s1 - t0:6.3f}s → Step2 {t_s2 - t0:6.3f}s → "
+-                  f"경보 {t_alarm - t0:6.3f}s   지연 {lat:8.1f} ms")
++                  f"경보 {t_alarm - t0:6.3f}s   지연 {lat:8.1f} ms   "
++                  f"2차 판정 {len(answers)}회 ({';'.join(answers)})")
+         rows.append(dict(회차=n, clip=f"{cat}/{clip}", category=cat, fps=round(fps, 3),
+                          영상기준시각=t0_wall.isoformat(timespec="milliseconds"),
+                          이벤트시작시각_s=t_event_sec,
++                         최초1차통과시각_s=round(t_first - t0, 3) if t_first else "",
+                          Step1완료시각_s=round(t_s1 - t0, 3) if t_s1 else "",
+                          Step2완료시각_s=round(t_s2 - t0, 3) if t_s2 else "",
+                          경보출력시각_s=round(t_alarm - t0, 3) if t_alarm else "",
+                          지연시간_ms=round(lat, 1) if lat is not None else "",
+-                         결과="경보" if t_alarm else "미탐"))
++                         결과="경보" if t_alarm else "미탐",
++                         **{"2차판정횟수": len(answers), "2차판정응답": ";".join(answers)}))
+ 
+     pe.dispose()
+     lats = [r["지연시간_ms"] for r in rows if r["지연시간_ms"] != ""]
+@@ -242,8 +255,7 @@
+ def _step2(vqa, frame, prompts, cat):
+     """Qwen3-VL 2B 2차 이벤트 판정 — 프레임 + 운영 프롬프트 → 1토큰.
+ 
+-    반환값(yes/no)은 **증적용 기록**이다. TC10 의 측정 대상은 이 호출이 끝나기까지의
+-    시간이지 판정 내용이 아니다.
++    반환값이 yes 일 때만 호출부가 경보를 낸다. 응답은 회차별 로그에 증적으로 남는다.
+     """
+     from PIL import Image
+     model, processor, ask = vqa

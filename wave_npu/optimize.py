@@ -57,11 +57,15 @@ def greedy_axis(obj, space, state, axis, cls=None, verbose=True, min_keep=1):
             st["phrases"][cls] = set(sel)
         else:
             st[axis] = set(sel)
-        return space.mask(st["scenes"], st["occs"], st["phrases"])
+        return space.mask(st["scenes"], st["occs"], st["phrases"], st.get("extra"))
 
     if axis == "phrases":
         universe = list(range(len(space.phrases[cls])))
         cur = sorted(state["phrases"][cls])
+    elif axis == "extra":
+        # 외부 임베딩(텍스트 없이 붙인 것)은 격자 밖이라 전역 인덱스로 직접 켜고 끈다.
+        universe = list(space.extra_idx)
+        cur = sorted(state["extra"])
     else:
         universe = list(range(len(space.scenes if axis == "scenes" else space.occs)))
         cur = sorted(state[axis])
@@ -116,13 +120,16 @@ def coordinate_ascent(obj, space, categories, rounds=2, verbose=True, min_keep=1
         "scenes": set(range(len(space.scenes))),
         "occs": set(range(len(space.occs))),
         "phrases": {c: set(range(len(v))) for c, v in space.phrases.items()},
+        "extra": set(space.extra_idx.tolist()),
     }
-    score, _ = obj(space.mask(state["scenes"], state["occs"], state["phrases"]))
+    score, _ = obj(space.mask(state["scenes"], state["occs"], state["phrases"], state["extra"]))
     if verbose:
         print(f"[opt] start macro_f1={score:.4f}", flush=True)
 
     axes = [("scenes", None), ("occs", None), ("phrases", 0)] + \
            [("phrases", cat2cls[c]) for c in categories]
+    if len(space.extra_idx):
+        axes.append(("extra", None))
     for r in range(rounds):
         if verbose:
             print(f"[opt] round {r + 1}/{rounds}", flush=True)
@@ -134,7 +141,7 @@ def coordinate_ascent(obj, space, categories, rounds=2, verbose=True, min_keep=1
                 else:
                     state[axis] = set(sel)
                 score = s
-    mask = space.mask(state["scenes"], state["occs"], state["phrases"])
+    mask = space.mask(state["scenes"], state["occs"], state["phrases"], state["extra"])
     if verbose:
         print(f"[opt] final macro_f1={score:.4f}  prompts={int(mask.sum())}  "
               f"evals={obj.n_calls}", flush=True)
@@ -146,4 +153,8 @@ def describe(space, state):
            "occupancy: " + ", ".join(space.occs[i] for i in sorted(state["occs"]))]
     for c, sel in sorted(state["phrases"].items()):
         out.append(f"phrases[cls{c}]: " + ", ".join(space.phrases[c][i] for i in sorted(sel)))
+    ex = state.get("extra")
+    if ex is not None and len(space.extra_idx):
+        out.append(f"extra(외부 임베딩): {len(ex)}/{len(space.extra_idx)}개 사용"
+                   + (f" — {', '.join(space.prompts[i] for i in sorted(ex)[:4])}..." if ex else ""))
     return "\n".join(out)

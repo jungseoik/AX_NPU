@@ -12,7 +12,7 @@
 실제로 `aries-rb`로 컴파일한 mxq를 `mxqtool show`로 보면 `Hardware Version: Aries2`,
 `Format Version: 0x70000`(v7)으로 1.1.2 산출물과 동일하다. 즉 **산출물 호환성은 그대로**이고
 드라이버 1.13 / 런타임 1.2.0 환경에서 그대로 로드·추론된다.
-→ `reports/performance/NPU_pe_quant_tuning_compiler_version.md`
+→ `reports/performance/pe/NPU_pe_quant_tuning_compiler_version.md`
 
 그래서 코드에 이름을 하드코딩하면 컴파일러를 올린 순간 깨진다. 아래 우선순위로 해석한다.
 

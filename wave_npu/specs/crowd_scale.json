@@ -1,0 +1,8 @@
+{
+ "source": "CrowdHuman train (평가셋 val 과 분리)",
+ "n": 200,
+ "median_ratio": 1.0935,
+ "scale": 0.9145,
+ "corr": 0.5092,
+ "seed": 0
+}

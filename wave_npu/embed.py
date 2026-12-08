@@ -124,8 +124,13 @@ def embed_dataset(videos, out_dir, device_ids, scheme="single", quant=None,
     print(f"[embed] done: {done} videos, {n_emb} embeddings, {(time.time() - t_start) / 60:.1f} min", flush=True)
 
 
-def tta_videos(root: str, categories=("falldown", "fire", "intrusion", "smoke")):
+def tta_videos(root: str, categories=None):
+    """root 아래 `<폴더>/*.mp4` 수집. categories 미지정 시 **하위 폴더 자동 탐색**
+    (데이터셋마다 폴더명이 달라 하드코딩하지 않는다)."""
     import glob
+    if not categories:
+        categories = sorted(d for d in os.listdir(root)
+                            if os.path.isdir(os.path.join(root, d)) and not d.startswith((".", "_")))
     out = []
     for c in categories:
         out += [(c, p) for p in sorted(glob.glob(os.path.join(root, c, "*.mp4")))]
@@ -143,10 +148,11 @@ def main():
     ap.add_argument("--stride", type=int, default=1, help="프레임 스트라이드(1=전 프레임)")
     ap.add_argument("--decode-workers", type=int, default=6)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--folders", default=None, help="쉼표 구분. 미지정 시 root 하위 폴더 자동")
     ap.add_argument("--overwrite", action="store_true")
     a = ap.parse_args()
 
-    vids = tta_videos(a.root)
+    vids = tta_videos(a.root, a.folders.split(",") if a.folders else None)
     if a.limit:
         vids = vids[:a.limit]
     embed_dataset(vids, a.out, [int(x) for x in a.device_ids.split(",")],

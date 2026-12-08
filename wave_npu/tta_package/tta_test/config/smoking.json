@@ -1,0 +1,25 @@
+{
+ "tc": "TC7",
+ "item": "smoking",
+ "level": "clip",
+ "signal": "pe",
+ "model": "pe_full.mxq",
+ "cats": [
+  "smoking"
+ ],
+ "cat_index": 0,
+ "cat2cls": {
+  "smoking": 8
+ },
+ "normal_class": 0,
+ "cat": "smoking",
+ "rule": "zmean_margin",
+ "win": 25,
+ "thr": 1.9999551115516856,
+ "mask": "mask_smokehf.npz",
+ "_출처": "pipeline_smokehf.json + clip_smokehf.json",
+ "k": 1,
+ "prompts": "prompts_rest5.csv",
+ "기대_F1": 98.73,
+ "cls": 8
+}

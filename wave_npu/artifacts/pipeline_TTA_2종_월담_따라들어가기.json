@@ -1,0 +1,37 @@
+{
+ "walljump": {
+  "f1": 0.6010378057820609,
+  "thr": -0.4349909378472426,
+  "precision": 0.5930368636629608,
+  "recall": 0.6092575894198978,
+  "pos_rate": 0.24395072591289046,
+  "trivial_f1": 0.39221927497789566,
+  "rule": "iou_std",
+  "win": 61,
+  "n_prompts": 100,
+  "source": "pe",
+  "protocol": "walljump 영상 내"
+ },
+ "tailgate": {
+  "f1": 0.41581259150805266,
+  "thr": 0.01153679844225409,
+  "precision": 0.3471882640586797,
+  "recall": 0.5182481751824818,
+  "pos_rate": 0.10746502810824944,
+  "trivial_f1": 0.19407389918545626,
+  "rule": "topmean_margin",
+  "win": 13,
+  "n_prompts": 100,
+  "source": "pe",
+  "protocol": "tailgate 영상 내"
+ },
+ "macro_f1": 0.5084251986450568,
+ "_spec": {
+  "name": "TTA_2종_월담_따라들어가기",
+  "mask": "wave_npu/artifacts/mask_TTA_2종_월담_따라들어가기.npz",
+  "protocols": {
+   "walljump": "walljump 영상 내",
+   "tailgate": "tailgate 영상 내"
+  }
+ }
+}

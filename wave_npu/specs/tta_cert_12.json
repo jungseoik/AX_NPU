@@ -1,0 +1,41 @@
+{
+ "_설명": "TTA-26-03361 인증 시험 12종 확정 스펙. 항목별 판정 단위·모델·임계값을 고정한다.",
+ "_기준": "F1 ≥ 90점",
+ "_합의서": "TTA-26-03361_시험합의서_260928_12종_피드백반영_서익.pdf",
+ "items": [
+  {"tc": "TC1",  "folder": "fall",           "name": "쓰러짐 탐지",            "level": "frame",
+   "signal": "pe",   "spec": "wave_npu/specs/tta_4cat.json",  "cat": "falldown",     "f1": 98.05},
+  {"tc": "TC2",  "folder": "fire",           "name": "화재 탐지",              "level": "frame",
+   "signal": "pe",   "spec": "wave_npu/specs/tta_4cat.json",  "cat": "fire",         "f1": 98.41},
+  {"tc": "TC3",  "folder": "smoke",          "name": "연기 탐지",              "level": "frame",
+   "signal": "pe",   "spec": "wave_npu/specs/tta_4cat.json",  "cat": "smoke",        "f1": 91.53},
+  {"tc": "TC4",  "folder": "intrusion",      "name": "침입 탐지",              "level": "frame",
+   "signal": "yolo", "spec": "wave_npu/specs/tta_4cat.json",  "cat": "intrusion",    "f1": 93.16},
+  {"tc": "TC5",  "folder": "loitering",      "name": "배회 탐지",              "level": "frame",
+   "signal": "pe",   "spec": "wave_npu/specs/TTA_1종_배회.json", "cat": "loitering", "f1": 94.52},
+  {"tc": "TC6",  "folder": "violence",       "name": "폭력 탐지",              "level": "clip",
+   "signal": "pe",   "spec": "wave_npu/specs/cats_3cat.json",    "cat": "elv_violence", "f1": 99.17},
+  {"tc": "TC7",  "folder": "smoking",        "name": "흡연 탐지",              "level": "clip",
+   "signal": "pe",   "spec": "wave_npu/specs/TTA_1종_흡연HF.json", "cat": "smoking",  "f1": 98.73},
+  {"tc": "TC8",  "folder": "crowding",       "name": "군중 혼잡 탐지",          "level": "frame",
+   "signal": "clip_ebc", "spec": null, "cat": "crowd", "f1": 96.00,
+   "_주": "표본 1건 = 영상×분의 프레임 1장이라 클립 단위가 원리적으로 정의되지 않는다"},
+  {"tc": "TC9",  "folder": "elevator_fall",  "name": "엘리베이터 내 쓰러짐 탐지", "level": "frame",
+   "signal": "pe",   "spec": "wave_npu/specs/cats_3cat_v2.json", "cat": "elv_falldown", "f1": 92.56},
+  {"tc": "TC10", "folder": "escalator_fall", "name": "에스컬레이터 내 쓰러짐 탐지","level": "clip",
+   "signal": "pe",   "spec": "wave_npu/specs/cats_3cat_v2.json", "cat": "esc_falldown", "f1": 93.44},
+  {"tc": "TC11", "folder": "climbing",       "name": "월담 탐지",              "level": "clip",
+   "signal": "detcls", "spec": null, "cat": "walljump",   "f1": 90.91},
+  {"tc": "TC12", "folder": "tailgating",     "name": "따라 들어가기 탐지",       "level": "clip",
+   "signal": "det",    "spec": null, "cat": "tailgate",   "f1": 91.36}
+ ],
+ "models": {
+  "pe":       {"mxq": "pe_full.mxq",                      "출처": "HF PIA-SPACE-LAB/MXQ_NPU/single/"},
+  "yolo":     {"mxq": "yolo11m.mxq",                      "출처": "HF PIA-SPACE-LAB/MXQ_NPU/yolo/yolo11m/single/"},
+  "det":      {"mxq": "PersonDet_v3.7.0_single.mxq",      "출처": "직접 컴파일"},
+  "detcls":   {"mxq": "PersonWalljumpCls_v2.7.0_single.mxq", "출처": "직접 컴파일"},
+  "clip_ebc": {"mxq": "CLIP_EBC_trunk_b1_single.mxq",     "출처": "직접 컴파일",
+               "tail": "CLIP_EBC_tail.onnx",
+               "_주": "마지막 Softmax(axis=1)가 NHWC 미지원이라 분할. 꼬리는 전체 연산의 0.8%"}
+ }
+}

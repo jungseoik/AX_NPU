@@ -1,0 +1,27 @@
+{
+ "name": "TTA_2종_월담_따라들어가기",
+ "root": "eval/datasets/TTA_2종_월담_따라들어가기",
+ "folders": [
+  "walljump",
+  "tailgate"
+ ],
+ "prompt_csv": "wave_npu/specs/prompts_rest5.csv",
+ "normal_class": 0,
+ "label_format": "csv",
+ "categories": {
+  "walljump": {
+   "cls": 10,
+   "source": "pe",
+   "eval_folders": [
+    "walljump"
+   ]
+  },
+  "tailgate": {
+   "cls": 11,
+   "source": "pe",
+   "eval_folders": [
+    "tailgate"
+   ]
+  }
+ }
+}

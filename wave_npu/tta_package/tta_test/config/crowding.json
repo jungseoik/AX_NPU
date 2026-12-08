@@ -1,0 +1,16 @@
+{
+ "tc": "TC8",
+ "item": "crowding",
+ "level": "frame",
+ "signal": "clip_ebc",
+ "model": "CLIP_EBC_trunk_b1_single.mxq",
+ "cat": "crowd",
+ "rule": "density_sum",
+ "thr": 55.48711944016168,
+ "window": 224,
+ "stride": 224,
+ "tail": "CLIP_EBC_tail.onnx",
+ "_출처": "crowd_direct_npu.json (tuned)",
+ "_주": "임계값은 NPU 양자화 배율을 포함한 값이다(fp32 기준 30명 규칙과 다름)",
+ "기대_F1": 96.0
+}

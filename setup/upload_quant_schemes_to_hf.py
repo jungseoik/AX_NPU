@@ -70,7 +70,7 @@ def main():
               f"## 구성\n코어모드 4종: {', '.join(MODES)} — 각 폴더에 `pe_full.mxq`.\n\n"
               f"## 사용\n```python\nfrom pe_npu.inference import MXQInferenceFull\n"
               f"m = MXQInferenceFull.from_hf(scheme='global4', quant='{a.quant}')\n```\n\n"
-              f"성능·정확도 비교표: 레포 `reports/performance/NPU_pe_quant_schemes.md`\n")
+              f"성능·정확도 비교표: 레포 `reports/performance/pe/NPU_pe_quant_schemes.md`\n")
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as f:
         f.write(readme); tmp = f.name
     api.upload_file(path_or_fileobj=tmp, path_in_repo=f"{a.quant}/README.md",

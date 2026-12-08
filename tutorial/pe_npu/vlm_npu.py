@@ -160,7 +160,7 @@ class VLMPool:
         pool.ask_batch([(img1, q1), (img2, q2), ...])                         # 동시요청 분산, 순서 보존
 
     실측(2B, VQA 1토큰): 단건 ~180ms, 64동시 1장 12s → 7장 2.2s(5.5x).
-    (reports/performance/NPU_qwen3vl_multicard_batch.md)
+    (reports/performance/qwen3vl/NPU_qwen3vl_multicard_batch.md)
     """
 
     def __init__(self, model_id: str = "mobilint/Qwen3-VL-2B-Instruct",

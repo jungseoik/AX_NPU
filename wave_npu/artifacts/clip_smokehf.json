@@ -1,0 +1,17 @@
+{
+ "smoking": {
+  "rule": "zmean_margin",
+  "win": 25,
+  "k": 1,
+  "thr": 1.9999551115516856,
+  "precision": 1.0,
+  "recall": 0.975,
+  "f1_score": 98.73,
+  "TP": 39,
+  "FP": 0,
+  "FN": 1,
+  "n": 100,
+  "protocol": "smoking 영상 내"
+ },
+ "macro_f1": 98.73
+}

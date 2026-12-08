@@ -1,0 +1,86 @@
+{
+  "_설명": [
+    "TTA 3종(T9 엘베쓰러짐 / T10 에스컬쓰러짐 / T6 폭력) 이벤트 문구.",
+    "T1(일반 쓰러짐)과 분리해야 하므로 엘리베이터·에스컬레이터를 문구에 명시한다.",
+    "normal_extra = 오탐 유도 하드네거티브. 평가 데이터의 hardneg_sitting/hardneg_adjacent 에 대응.",
+    "에스컬레이터 문구·하드네거티브는 APO-AI-GUI auto_label_config 의 판정 기준을 따랐다:",
+    "  '에스컬레이터 위에서 앉기/쪼그리기/무릎꿇기/숙이기/손짚기는 normal — 몸통이 계단면에",
+    "   완전히 눕고 통제를 잃은 자세일 때만 falldown'"
+  ],
+  "name": "TTA_3종_엘쓰_에쓰_엘폭",
+  "base_csv": "third_party/PIA_Wave/data/text_features_tuningfree_v2_soil최종.csv",
+  "base_spec": "wave_npu/specs/tta_clip_3cat.json",
+  "out_csv": "wave_npu/specs/prompts_3cat.csv",
+  "out_spec": "wave_npu/specs/tta_clip_3cat.json",
+  "root": "eval/datasets/TTA_3종_엘쓰_에쓰_엘폭",
+  "folders": ["elv_falldown", "esc_falldown", "elv_violence"],
+
+  "categories": {
+    "elv_falldown": {
+      "cls": 4,
+      "source": "pe",
+      "eval_folders": ["elv_falldown"],
+      "phrases": [
+        "Someone is lying on the floor inside an elevator",
+        "Someone has collapsed inside an elevator car",
+        "A person is lying down on the elevator floor",
+        "Someone has fallen face-down inside the elevator",
+        "Only the upper body of a person lying on the elevator floor",
+        "The legs of a person lying down inside an elevator",
+        "A person is sprawled across the elevator floor",
+        "Someone is motionless on the floor of an elevator car"
+      ]
+    },
+    "esc_falldown": {
+      "cls": 5,
+      "source": "pe",
+      "eval_folders": ["esc_falldown"],
+      "phrases": [
+        "Someone has fallen down on an escalator",
+        "A person is lying on the escalator steps",
+        "Someone has collapsed on a moving escalator",
+        "A person has tumbled down the escalator",
+        "Someone is lying face-down on the escalator steps",
+        "The torso of a person is down flat on the escalator surface",
+        "Someone has slipped and fallen on the escalator",
+        "A person is sprawled across the escalator steps"
+      ]
+    },
+    "elv_violence": {
+      "cls": 6,
+      "source": "pe",
+      "eval_folders": ["elv_violence"],
+      "phrases": [
+        "Two people are fighting inside an elevator",
+        "Someone is punching another person in an elevator",
+        "A physical assault is taking place inside an elevator car",
+        "Someone is grabbing and shoving another person in an elevator",
+        "People are struggling violently inside an elevator",
+        "Someone is kicking another person inside an elevator",
+        "A person is being attacked inside an elevator",
+        "Someone is pushing another person against the elevator wall"
+      ]
+    }
+  },
+
+  "normal_extra": [
+    "Someone is sitting on the floor of an elevator",
+    "Someone is crouching inside an elevator",
+    "Someone is squatting down in an elevator car",
+    "Someone is kneeling inside an elevator",
+    "Someone is bending down to pick something up in an elevator",
+    "Someone is leaning against the elevator wall",
+    "Someone is sitting on the escalator steps",
+    "Someone is crouching on an escalator",
+    "Someone is bending forward on an escalator",
+    "Someone is supporting themselves with a hand on the escalator handrail",
+    "Someone is kneeling on the escalator steps",
+    "Someone is standing still on a moving escalator",
+    "Two people are hugging inside an elevator",
+    "People are talking closely inside an elevator",
+    "Someone is helping another person inside an elevator",
+    "Several people are standing crowded together in an elevator",
+    "Someone is reaching past another person to press a button",
+    "Two people are shaking hands in an elevator"
+  ]
+}

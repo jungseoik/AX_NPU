@@ -1,0 +1,30 @@
+{
+ "tc": "TC9",
+ "item": "elevator_fall",
+ "level": "clip",
+ "signal": "pe",
+ "model": "pe_full.mxq",
+ "cats": [
+  "elv_falldown",
+  "esc_falldown",
+  "elv_violence"
+ ],
+ "cat_index": 0,
+ "cat2cls": {
+  "elv_falldown": 4,
+  "esc_falldown": 5,
+  "elv_violence": 6
+ },
+ "normal_class": 0,
+ "cat": "elv_falldown",
+ "rule": "mean_margin",
+ "win": 37,
+ "thr": 0.08248697356063517,
+ "mask": "mask_3cat_v2.npz",
+ "_출처": "freeze_clip_thr (thr x K 동시 스윕, in-sample 최적)",
+ "prompts": "prompts_3cat_v2.csv",
+ "기대_F1": 97.56,
+ "cls": 4,
+ "k": 1,
+ "_주": "클립 판정 전용 설정 — 메인(run_all.sh)은 <항목>.json 을 쓴다"
+}

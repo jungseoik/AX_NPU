@@ -1,0 +1,12 @@
+{
+ "roi": false,
+ "conf": 0.15,
+ "feature": "maxIoU",
+ "quantile": 0.9,
+ "f1_score": 87.5,
+ "precision": 0.875,
+ "recall": 0.875,
+ "TP": 35,
+ "FP": 5,
+ "FN": 5
+}

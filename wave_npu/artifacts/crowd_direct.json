@@ -1,0 +1,22 @@
+{
+ "method": "ebc",
+ "n": 1000,
+ "pos": 87,
+ "rule30": {
+  "f1_score": 100.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "TP": 87,
+  "FP": 0,
+  "FN": 0
+ },
+ "tuned": {
+  "thr": 30.116761709819308,
+  "f1_score": 100.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "TP": 87,
+  "FP": 0,
+  "FN": 0
+ }
+}

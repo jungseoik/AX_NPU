@@ -21,7 +21,7 @@ HEAD_MD = """# PE-Core-L14-336 — 양자화×튜닝 매트릭스 (qbcompiler **
 
 > **이력**: 2026-09-02 에 올렸던 qbcompiler **1.1.2** 산출물 24개는 해당 버전의 OPTQ/SearchWeightScale
 > 구현 문제로 튜닝본이 열화돼 **2026-09-03 전부 철회·삭제**했다(같은 설정에서 1.2.0 은 부호가 반전 —
-> 튜닝이 정확도를 올린다). 상세: AX_NPU `reports/performance/NPU_pe_quant_tuning_compiler_version.md`.
+> 튜닝이 정확도를 올린다). 상세: AX_NPU `reports/performance/pe/NPU_pe_quant_tuning_compiler_version.md`.
 > 아래는 **1.2.0 으로 재컴파일한 매트릭스**다. 축도 바꿨다: 튜닝 {none, sws_optq} × 코어모드 4종 전부.
 
 ## 검증 상태
@@ -29,7 +29,7 @@ HEAD_MD = """# PE-Core-L14-336 — 양자화×튜닝 매트릭스 (qbcompiler **
 | 구분 | 상태 |
 |---|---|
 | **24종 전부 NPU 검증 완료(2026-09-04)** | cos: W8A16 none 0.9937 / W8A16 sws_optq **0.9946** / W4A16 none 0.9175 / W4A16 sws_optq **0.9654** / W4A8_L5A16 none 0.8884 / W4A8_L5A16 sws_optq **0.9420** — 코어모드 4종 모두 동일 |
-| 상세 | AX_NPU `reports/performance/NPU_pe_quant_tuning_matrix_120.md` (채널 지연·배포 후보 비교 포함) |
+| 상세 | AX_NPU `reports/performance/pe/NPU_pe_quant_tuning_matrix_120.md` (채널 지연·배포 후보 비교 포함) |
 | 배포 경로 `<quant>/<scheme>/`, 루트 `<scheme>/` | 영향 없음(튜닝 없는 빌드, 계속 사용 가능) |
 
 ## 컴파일 환경 (2026-09-03, NPU 없는 GPU 서버)

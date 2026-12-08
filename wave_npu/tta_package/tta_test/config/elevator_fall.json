@@ -1,0 +1,28 @@
+{
+ "tc": "TC9",
+ "item": "elevator_fall",
+ "level": "frame",
+ "signal": "pe",
+ "model": "pe_full.mxq",
+ "cats": [
+  "elv_falldown",
+  "esc_falldown",
+  "elv_violence"
+ ],
+ "cat_index": 0,
+ "cat2cls": {
+  "elv_falldown": 4,
+  "esc_falldown": 5,
+  "elv_violence": 6
+ },
+ "normal_class": 0,
+ "cat": "elv_falldown",
+ "rule": "mean_margin",
+ "win": 37,
+ "thr": 0.07324580422469547,
+ "mask": "mask_3cat_v2.npz",
+ "_출처": "pipeline_3cat_v2.json",
+ "prompts": "prompts_3cat_v2.csv",
+ "기대_F1": 92.56,
+ "cls": 4
+}

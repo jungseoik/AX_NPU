@@ -1,0 +1,15 @@
+{
+ "tc": "TC4",
+ "item": "intrusion",
+ "level": "frame",
+ "signal": "yolo",
+ "model": "yolo11m.mxq",
+ "cat": "intrusion",
+ "rule": "max_conf",
+ "win": 55,
+ "thr": 0.21821288764476776,
+ "conf": 0.25,
+ "_출처": "pipeline_4cat.json",
+ "기대_F1": 93.16,
+ "_tuning": "프레임 단위(이벤트 구간 기준) 평가에 맞춰 재동결. 이전 값은 클립 단위 F1 최대화로 뽑은 것이라 프레임 평가에서는 최적이 아니었다. 이전 win=49 thr=0.324246"
+}

@@ -1,0 +1,19 @@
+{
+ "name": "TTA_1종_군중혼잡",
+ "root": "eval/datasets/TTA_1종_군중혼잡",
+ "folders": [
+  "crowd"
+ ],
+ "prompt_csv": "wave_npu/specs/prompts_rest5.csv",
+ "normal_class": 0,
+ "label_format": "csv",
+ "categories": {
+  "crowd": {
+   "cls": 9,
+   "source": "pe",
+   "eval_folders": [
+    "crowd"
+   ]
+  }
+ }
+}

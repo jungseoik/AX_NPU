@@ -1,0 +1,104 @@
+{
+ "ktt_5th/b_tailgate": {
+  "img": "ktt_5th__b_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 31
+ },
+ "ktt_5th/b_walljump": {
+  "img": "ktt_5th__b_walljump.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 1
+ },
+ "ktt_5th/c_walljump": {
+  "img": "ktt_5th__c_walljump.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 2
+ },
+ "ktt_5th/g_tailgate": {
+  "img": "ktt_5th__g_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 9
+ },
+ "ktt_6th/a_tailgate": {
+  "img": "ktt_6th__a_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 10
+ },
+ "ktt_6th/b_tailgate": {
+  "img": "ktt_6th__b_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 7
+ },
+ "ktt_6th/d1_tailgate": {
+  "img": "ktt_6th__d1_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 7
+ },
+ "ktt_6th/e_tailgate": {
+  "img": "ktt_6th__e_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 4
+ },
+ "ktt_6th/f_tailgate": {
+  "img": "ktt_6th__f_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 1
+ },
+ "ktt_7th/c_tailgate": {
+  "img": "ktt_7th__c_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 1
+ },
+ "ktt_7th/d1_tailgate": {
+  "img": "ktt_7th__d1_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 15
+ },
+ "ktt_7th/e_tailgate": {
+  "img": "ktt_7th__e_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 1
+ },
+ "ktt_7th/f_tailgate": {
+  "img": "ktt_7th__f_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 7
+ },
+ "ktt_8th/a_tailgate": {
+  "img": "ktt_8th__a_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 1
+ },
+ "ktt_8th/b_tailgate": {
+  "img": "ktt_8th__b_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 1
+ },
+ "ktt_8th/c_tailgate": {
+  "img": "ktt_8th__c_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 1
+ },
+ "ktt_8th/d_tailgate": {
+  "img": "ktt_8th__d_tailgate.jpg",
+  "W": 960,
+  "H": 720,
+  "clips": 1
+ }
+}
